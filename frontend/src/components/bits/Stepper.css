@@ -1,0 +1,148 @@
+.stepper {
+  width: 100%;
+}
+
+.step-circle-container {
+  border: 1px solid rgba(122, 211, 255, 0.18);
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, rgba(16, 38, 60, 0.95), rgba(8, 19, 31, 0.95)),
+    rgba(7, 19, 31, 0.92);
+  padding: 1.25rem;
+  box-shadow: 0 24px 60px rgba(2, 8, 15, 0.45);
+}
+
+.step-indicator-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.step-indicator {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.step-indicator-inner {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.active-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.step-number,
+.check-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.step-connector {
+  flex: 1;
+  height: 2px;
+  background: rgba(122, 211, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.step-connector-inner {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.step-content-default {
+  margin-top: 1.5rem;
+}
+
+.step-default {
+  display: grid;
+  gap: 1rem;
+}
+
+.footer-container {
+  margin-top: 1.75rem;
+}
+
+.footer-nav {
+  display: flex;
+  align-items: center;
+}
+
+.footer-nav.end {
+  justify-content: flex-end;
+}
+
+.footer-nav.spread {
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.stepper-button {
+  min-width: 150px;
+  border-radius: 999px;
+  padding: 0.9rem 1.25rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.stepper-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.stepper-button--ghost {
+  color: var(--text-main);
+  background: rgba(122, 211, 255, 0.08);
+  border: 1px solid rgba(122, 211, 255, 0.2);
+}
+
+.stepper-button--primary {
+  color: #08131f;
+  background: linear-gradient(135deg, #ffb84d, #34d0b6);
+  border: 1px solid transparent;
+}
+
+.stepper-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .step-circle-container {
+    padding: 1rem;
+  }
+
+  .step-indicator-row {
+    gap: 0.5rem;
+  }
+
+  .step-indicator-inner {
+    width: 38px;
+    height: 38px;
+  }
+
+  .footer-nav.spread,
+  .footer-nav.end {
+    flex-direction: column-reverse;
+  }
+
+  .stepper-button {
+    width: 100%;
+  }
+}
